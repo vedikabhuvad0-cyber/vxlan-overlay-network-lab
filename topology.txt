@@ -1,0 +1,30 @@
+PROJECT: Multi-Tenant VXLAN Overlay with NFV Service Chaining
+
+VXLAN TOPOLOGY
+VTEP-A Underlay IP: 192.168.100.1
+VTEP-B Underlay IP: 192.168.100.2
+VXLAN ID: 100
+UDP Destination Port: 4789
+
+HOST NETWORK
+Host A IP: 10.10.10.1/24
+Host B IP: 10.10.10.2/24
+
+NFV FIREWALL TOPOLOGY
+Tenant A IP: 10.10.1.1/24
+Tenant A2 IP: 10.30.1.2/24
+Firewall Interface A: 10.10.1.254/24
+Firewall Interface B: 10.30.1.254/24
+
+FIREWALL POLICY
+- Allow ICMP traffic between the configured networks.
+- Block ICMP traffic using an iptables DROP rule.
+- Verify traffic using ping and iptables counters.
+
+ENVIRONMENT
+Ubuntu on WSL2
+Linux Network Namespaces
+Linux Bridges
+Open vSwitch
+VXLAN
+iptables
